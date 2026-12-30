@@ -1,0 +1,373 @@
+{
+  "sources": {
+    "bridge.cjs": "418027a2ff6e8e2688a93fec5a5ede964dc9c85ca513927f2613a92a2cf0a364",
+    "src/method-probe.mjs": "15ef9fc8027572c1b17b5d7f259f6d94a5c05949e7d46dd9792b38900806732a",
+    "quick.mjs": "1d8f18019d3d8ea300fc8e339b904d39e574ef8f1f40a92b0ebf8899b6cbbfc5",
+    "paired.py": "7818337396bd1fe59f05e1d893a9bcea53ef6f349a2bf10855da7e0faa9dff6e",
+    "actions.py": "c9904ca752d715a5667584eb4742d98c80384f90ae8b40c7aafe081dd863cf5d",
+    "engine.py": "9f3c7334a773fb1b24a8630aa6b28deb4f513f9e5d26d453f8a7b8b836361606"
+  },
+  "originalChecks": {
+    "bridge": true,
+    "quick": true,
+    "paired": 16
+  },
+  "plans": [
+    {
+      "11": {
+        "first": [
+          [
+            48
+          ],
+          []
+        ],
+        "common": [
+          [
+            17,
+            48
+          ]
+        ],
+        "strict": {
+          "status": "ask",
+          "methods": 2,
+          "worst": 1,
+          "first": 2
+        },
+        "check": null,
+        "price": null
+      },
+      "22": {
+        "first": [
+          null,
+          null
+        ],
+        "common": [],
+        "strict": {
+          "status": "settled",
+          "methods": 1,
+          "worst": 0,
+          "first": null
+        },
+        "check": null,
+        "price": null
+      },
+      "01": {
+        "first": [
+          [
+            47,
+            48
+          ],
+          [
+            47
+          ]
+        ],
+        "common": [],
+        "strict": {
+          "status": "ask",
+          "methods": 2,
+          "worst": 1,
+          "first": 2
+        },
+        "check": 2,
+        "price": 1
+      }
+    },
+    {
+      "11": {
+        "first": [
+          [
+            31,
+            32
+          ],
+          [
+            17,
+            18
+          ],
+          [],
+          []
+        ],
+        "common": [],
+        "strict": {
+          "status": "ask",
+          "methods": 4,
+          "worst": 4,
+          "first": 2
+        },
+        "check": 2,
+        "price": 1
+      }
+    }
+  ],
+  "stageOne": {
+    "first": {
+      "state": "hold",
+      "why": "firsts_insufficient"
+    },
+    "sets": {
+      "state": "ready",
+      "edit": [
+        17,
+        48
+      ],
+      "remaining": 2
+    },
+    "condition": {
+      "state": "ready",
+      "edit": [
+        17,
+        48
+      ],
+      "remaining": 2
+    },
+    "full": {
+      "state": "ready",
+      "edit": [
+        17,
+        48
+      ],
+      "remaining": 2
+    }
+  },
+  "changedGoal": {
+    "first": {
+      "state": "hold",
+      "why": "firsts_insufficient"
+    },
+    "sets": {
+      "state": "hold",
+      "why": "no_check"
+    },
+    "condition": {
+      "request": {
+        "state": "request",
+        "ids": [
+          2
+        ],
+        "cost": 1
+      },
+      "byInstrument": [
+        {
+          "state": "ready",
+          "edit": [
+            47,
+            48
+          ],
+          "remaining": 1
+        },
+        {
+          "state": "ready",
+          "edit": [
+            47
+          ],
+          "remaining": 1
+        }
+      ],
+      "revoked": {
+        "state": "hold",
+        "why": "review_forbidden"
+      },
+      "sameInputAcross": 4,
+      "spent": 1
+    },
+    "full": {
+      "request": {
+        "state": "request",
+        "ids": [
+          1,
+          2,
+          3
+        ],
+        "cost": 4
+      },
+      "byInstrument": [
+        {
+          "state": "ready",
+          "edit": [
+            47,
+            48
+          ],
+          "remaining": 1
+        },
+        {
+          "state": "ready",
+          "edit": [
+            47
+          ],
+          "remaining": 1
+        }
+      ],
+      "revoked": {
+        "state": "hold",
+        "why": "review_forbidden"
+      },
+      "sameInputAcross": 4,
+      "spent": 4
+    }
+  },
+  "newScore": {
+    "first": {
+      "state": "hold",
+      "why": "firsts_insufficient"
+    },
+    "sets": {
+      "state": "hold",
+      "why": "no_check"
+    },
+    "condition": {
+      "request": {
+        "state": "request",
+        "ids": [
+          2
+        ],
+        "cost": 1
+      },
+      "byInstrument": [
+        {
+          "state": "ready",
+          "edit": [
+            47,
+            48
+          ],
+          "remaining": 2
+        },
+        {
+          "state": "ready",
+          "edit": [
+            47,
+            48
+          ],
+          "remaining": 2
+        },
+        {
+          "state": "ready",
+          "edit": [],
+          "remaining": 2
+        },
+        {
+          "state": "ready",
+          "edit": [],
+          "remaining": 2
+        }
+      ],
+      "revoked": {
+        "state": "hold",
+        "why": "review_forbidden"
+      },
+      "sameInputAcross": 8,
+      "spent": 1
+    },
+    "full": {
+      "request": {
+        "state": "request",
+        "ids": [
+          1,
+          2,
+          3
+        ],
+        "cost": 4
+      },
+      "byInstrument": [
+        {
+          "state": "ready",
+          "edit": [
+            31,
+            32
+          ],
+          "remaining": 1
+        },
+        {
+          "state": "ready",
+          "edit": [
+            17,
+            18
+          ],
+          "remaining": 1
+        },
+        {
+          "state": "ready",
+          "edit": [],
+          "remaining": 1
+        },
+        {
+          "state": "ready",
+          "edit": [],
+          "remaining": 1
+        }
+      ],
+      "revoked": {
+        "state": "hold",
+        "why": "review_forbidden"
+      },
+      "sameInputAcross": 8,
+      "spent": 4
+    }
+  },
+  "safeguards": {
+    "outsider": {
+      "offset": 1,
+      "actual": "21"
+    },
+    "replies": {
+      "noTrustedCoverage": {
+        "state": "hold",
+        "why": "unverified_explanations"
+      },
+      "actRevoked": {
+        "state": "hold",
+        "why": "not_authorized"
+      },
+      "forbidCommonEdit": {
+        "state": "hold",
+        "why": "review_forbidden"
+      },
+      "oneUnknownPrediction": {
+        "state": "hold",
+        "why": "missing_result"
+      },
+      "noSolution": {
+        "state": "hold",
+        "why": "no_solution_in_some_world"
+      },
+      "keepIndependentGoal": {
+        "state": "ready",
+        "edit": [
+          17,
+          48
+        ],
+        "remaining": 2
+      },
+      "noFunds": {
+        "state": "hold",
+        "why": "budget"
+      },
+      "staleRead": {
+        "state": "hold",
+        "why": "review_forbidden"
+      },
+      "conflict": {
+        "state": "hold",
+        "why": "conflict"
+      },
+      "cheapOnly": {
+        "state": "request",
+        "ids": [
+          2
+        ],
+        "cost": 1
+      },
+      "fullTooLarge": {
+        "state": "hold",
+        "why": "budget"
+      }
+    }
+  },
+  "referenceLeak": {
+    "possibleAnchors": 4,
+    "distinctCompressedFacts": 4,
+    "distinctDeniedFrames": 1,
+    "resumed": {
+      "state": "stopped"
+    }
+  },
+  "workers": 20
+}

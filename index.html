@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>栖 · 同一段委托</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#253f46;--muted:#536a70;--teal:#166257;--rose:#a34643;--line:#d1ddd6;--base:#f9f7f1}
+body{background:var(--base);color:var(--ink);font:16px/1.76 "PingFang SC","Microsoft YaHei",sans-serif;margin:auto;padding:26px clamp(16px,5vw,56px);max-width:1120px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Songti SC",SimSun,serif}h1{font-size:clamp(32px,5vw,52px);line-height:1.5}h2{font-size:clamp(22px,3vw,27px)}h3{font-size:15px}
+header,footer,.between,.controls,.chips{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+header,footer{font-size:13px;color:var(--muted)}header{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:20px}header b{letter-spacing:.15em;color:var(--teal)}
+small,.hint{color:var(--muted);font-size:14px}.controls{margin:21px 0 14px}.chips{justify-content:start;gap:6px}
+button{font:inherit;cursor:pointer;border:1px solid #a9c4b9;background:#fffefa;border-radius:7px;color:var(--teal);padding:6px 14px;font-size:15px}
+button:hover{border-color:var(--teal)}button[aria-pressed="true"]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,input:focus-visible{outline:3px solid #d58967;outline-offset:3px}input{accent-color:var(--teal)}
+label{cursor:pointer}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.panels section{background:#fffefa;padding:18px 20px;border:1px solid var(--line);border-top:3px solid #c27a66;border-radius:4px 4px 10px 10px}
+.panels section:nth-child(2){border-top-color:#34786f}
+.panels section:nth-child(3){border-top-color:#8c7295}
+strong{color:var(--teal)}.big{font-size:24px;font-weight:700;margin:5px 0 0}
+#result{margin:16px 0;background:#e1efe8;color:#144e45;border-radius:8px;padding:16px 20px}
+#result[data-ready="no"]{background:#f7e8e0;color:#803e34}
+.slot{display:flex;flex-direction:column;gap:9px;margin:18px 0}
+#roll{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:9px 0}
+#roll span{text-align:center;padding:5px 0;background:#e6ebe8;border-radius:3px;font:15px/1.4 monospace}
+#roll span[data-key="yes"]{background:#cce3d9;color:#12493f}
+#roll span[data-on="yes"]{background:var(--teal);color:white;font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+#product{margin-top:9px}details{font-size:14px;margin-top:14px;color:var(--muted)}summary{cursor:pointer;color:var(--ink)}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}a{color:var(--teal);text-underline-offset:4px}
+@media(max-width:580px){body{padding:18px 14px}button{padding:6px 11px}.panels{gap:9px}.panels section{padding:12px}.big{font-size:20px}#roll{gap:2px}#roll span{font-size:13px}.chips{gap:4px}}
+</style></head>
+<body>
+<header><b>栖　／　纸谱实验</b><span>48 格　·　29 种选择　·　离线演示</span></header>
+<main>
+<h1>同一段委托</h1>
+<p>两本手册各有一种读法。你接手时，委托人想改掉最后两声。能交出一份让两边都满意的谱吗？</p>
+<div class="controls">
+<div class="chips" id="goals" role="group" aria-label="尾音目标"><b>目标</b>
+<button data-goal="11">11</button><button data-goal="01">01</button><button data-goal="22">22</button></div>
+<label><input id="third" type="checkbox"> 加入第三种读法</label>
+</div>
+<div class="panels" id="rows"></div>
+<section id="result" aria-live="polite"><h2 id="answer">正在读谱</h2><p id="why">若没有加载成功，请确认 score.js 与网页放在一起。</p></section>
+<div class="slot"><h3>模拟复看第 2 份试音</h3>
+<p class="hint">填入第 17 个音，只保留能解释它的读法。“收回”后按原有候选重新计算。</p>
+<div class="chips" id="heard" role="group" aria-label="试音末声"><button data-hear="2">听到 2</button><button data-hear="1">听到 1</button><button data-hear="0">听到 0</button><button data-hear="">收回复看</button></div></div>
+<hr>
+<h2>亲手试一份稿</h2>
+<p class="hint">在七个备选位置中最多挑两格翻转，下面三行各代表一页。切换目标会清空手稿。</p>
+<div class="controls"><div class="chips" id="keys" role="group" aria-label="要翻转的格子"></div><button id="reset">还原原谱</button></div>
+<div id="roll" aria-label="当前三页纸谱"></div>
+<div id="product" aria-live="polite"></div>
+<details><summary>读法和演示边界</summary>
+<p>每个输出等于 2 减当前格，再减前一页相应位置的值。第一页缺少的前值取 0。顺读、倒读与向后一格循环取值会给出不同的尾音。手册按改动数和位置排序，首选指第一种可行方案。所有数字均为虚构，网页只比较这里给出的候选，不会自动演奏或保存改稿。</p>
+<p>网页仅演示第一张谱。进程交接、授权位置、旧读数撤回与第二张纸谱的核对见复验程序。</p></details>
+</main>
+<footer><a href="README.md">复验说明</a><a href="result.json">完整结果</a><span>Qi · One Commission, Two Hands</span></footer>
+<script src="score.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const names = ['顺读','倒读','移一格'];
+let goal='11',heard=null,changes=[];
+const edit = row => row.length ? '改 '+row.join('、') : '保持原样';
+const worlds = () => $('third').checked?[0,1,2]:[0,1];
+function drawScore() {
+  for (const b of $('keys').children) {
+    const on=changes.includes(Number(b.dataset.key));
+    b.setAttribute('aria-pressed',String(on));
+    b.disabled=!on && changes.length===2;
+    b.style.opacity=b.disabled?'.48':'1';
+  }
+  $('roll').innerHTML=[...scoreDesk.flip(changes)].map((d,i)=>'<span data-key="'+(scoreDesk.keys.includes(i+1)?'yes':'no')+'" data-on="'+(changes.includes(i+1)?'yes':'no')+'">'+d+'</span>').join('');
+  $('product').textContent=edit(changes)+'　'+worlds().map(i=>names[i]+' '+scoreDesk.ending(changes,i)).join('　');
+}
+function render(){
+  const view=scoreDesk.propose(goal,worlds(),heard);
+  for(const b of $('goals').querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.goal===goal));
+  for(const b of $('heard').children) b.setAttribute('aria-pressed',String(b.dataset.hear===(heard||'')));
+  $('rows').innerHTML=worlds().map(i=>{
+    const ix=view.rows.indexOf(i), rows=view.fits?.[ix];
+    return '<section><h3>'+names[i]+'</h3><p class="big">'+(!rows?'已排除':!rows.length?'无解':edit(rows[0]))+'</p><small>'+(!rows?'与试音不符':'首选 · 共 '+rows.length+' 种可行稿')+'</small></section>';
+  }).join('');
+  const ready=view.state==='ready';
+  $('result').dataset.ready=ready?'yes':'no';
+  $('answer').textContent=ready?(view.rows.length===1?'可交稿　':'共同方案　')+edit(view.common[0]):({apart:'各自有解，暂时停笔',conflict:'试音与所有读法都冲突',impossible:'至少一种读法无法完成'})[view.state];
+  $('why').textContent=ready?'仍相容的读法有 '+view.rows.length+' 种。满足全部读法的稿子有 '+view.common.length+' 份。':({apart:'各自都能做到，交集却是空的。还缺能分开读法的材料。',conflict:'先核对读数与候选范围，不能凭空选出一种解释。',impossible:'当前候选里有琴达不到目标，不能保证交付。'})[view.state];
+  drawScore();
+}
+for(const b of $('goals').querySelectorAll('button')) b.onclick=()=>{goal=b.dataset.goal;heard=null;changes=[];render()};
+for(const b of $('heard').children) b.onclick=()=>{heard=b.dataset.hear||null;render()};
+$('third').onchange=()=>{heard=null;render()};
+for(const key of scoreDesk.keys){
+  const b=document.createElement('button');b.textContent=key;b.dataset.key=key;
+  b.onclick=()=>{changes=changes.includes(key)?changes.filter(k=>k!==key):[...changes,key].sort((a,b)=>a-b);drawScore()};
+  $('keys').appendChild(b);
+}
+$('reset').onclick=()=>{changes=[];drawScore()};
+render();
+</script>
+</body>
+</html>

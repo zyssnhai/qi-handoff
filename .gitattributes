@@ -1,0 +1,4 @@
+# Preserve the exact byte streams used for offline replay.
+* -text
+*.wav binary
+*.png binary
